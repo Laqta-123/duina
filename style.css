@@ -10,3 +10,25 @@
 @keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-2%,1%)}50%{transform:translate(1%,-2%)}75%{transform:translate(2%,2%)}}@keyframes glow{50%{transform:scale(1.16);opacity:.65}}@keyframes scrollLine{0%,100%{transform:scaleY(.5);transform-origin:top;opacity:.4}50%{transform:scaleY(1);opacity:1}}@keyframes musicPulse{50%{transform:scale(1.25);text-shadow:0 0 12px var(--gold)}}@keyframes numberIn{0%{opacity:0;transform:translateY(25px) scale(.7);filter:blur(8px)}60%{opacity:1;transform:translateY(-5px) scale(1.08);filter:blur(0)}100%{opacity:1;transform:none}}
 @media(max-width:760px){.hud{height:58px;padding:0 20px}.hud-center{font-size:6px;letter-spacing:.12em}.sound-toggle{font-size:7px}.hero-copy{padding-top:90px}.hero-year{font-size:clamp(112px,29vw,180px)}.garden{min-height:110svh}.garden-image{background-position:58% center}.garden-shade{background:linear-gradient(90deg,#080609dd,#08060977 80%),linear-gradient(0deg,#080609 0%,transparent 40%)}.garden-content{width:84vw;padding:130px 0}.garden h2{font-size:clamp(40px,11vw,61px)}.vertical-note{right:12px;font-size:6px}.together{padding:100px 8vw 35px;min-height:auto}.together-layout{grid-template-columns:1fr;gap:35px;margin:45px auto}.together-copy{order:1;padding:0}.portrait-wrap{order:2;width:min(86%,430px)}.together h2{font-size:52px;margin:17px 0}.together-copy>p{font-size:12px}.handwritten{margin-top:20px}.portrait-frame img{height:min(62vh,500px)}.together-bottom{font-size:6px;gap:15px}.midnight{min-height:100svh}.countdown{gap:20px}.midnight-year{font-size:clamp(30px,9vw,54px)}.letter-shell{padding:35px 25px}.letter-star{margin:38px 0 20px}.letter-body p{font-size:12px}.letter-footer{font-size:6px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Opening music gate */
+body.locked{overflow:hidden;height:100%;touch-action:none}
+.welcome-gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:25px;background:radial-gradient(ellipse at 50% 42%,#482b37 0%,#1a101a 45%,#070609 100%);transition:opacity .9s ease,visibility .9s ease}
+.welcome-gate:before,.welcome-gate:after{content:"";position:absolute;border:1px solid #d8b77d25;border-radius:50%;width:min(90vw,760px);aspect-ratio:1;transform:scaleY(.48) rotate(-24deg);pointer-events:none}
+.welcome-gate:after{width:min(70vw,580px);transform:scaleY(.48) rotate(31deg);border-style:dashed;opacity:.5}
+.welcome-gate.leaving{opacity:0;visibility:hidden;pointer-events:none}
+.welcome-card{position:relative;z-index:2;width:min(540px,100%);text-align:center;padding:clamp(28px,7vw,65px) 22px;border:1px solid #d8b77d55;background:linear-gradient(145deg,#ffffff0a,#ffffff02);box-shadow:0 25px 100px #0008}
+.welcome-card:before{content:"";position:absolute;inset:8px;border:1px solid #d8b77d20;pointer-events:none}
+.welcome-kicker,.welcome-note{font:8px Georgia,serif;letter-spacing:.2em;color:#b6a184}
+.welcome-symbol{font:42px Georgia,serif;color:var(--gold);margin:34px 0 18px;text-shadow:0 0 35px #d8b77d88;animation:musicPulse 2s infinite}
+.welcome-small{font:20px Amiri,serif;color:#cdbba6;margin:0 0 12px}
+.welcome-card h1{font:clamp(31px,7vw,48px)/1.7 Cairo,sans-serif;font-weight:400;margin:0;color:#f1e6d7}
+.welcome-card h1 em{font-family:Amiri,serif;font-style:normal;color:var(--gold)}
+.welcome-track{font:20px Amiri,serif;color:#d5c3a8;margin:22px 0 28px}
+.welcome-play{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:16px 24px;border:1px solid #d8b77d;background:linear-gradient(120deg,#d8b77d,#a77c55);color:#1b1112;font:600 13px Cairo,sans-serif;cursor:pointer;box-shadow:0 8px 35px #d8b77d2b;transition:transform .25s,box-shadow .25s}
+.welcome-play:active{transform:scale(.97)}.welcome-play span{font-size:17px}
+.welcome-note{margin-top:25px;letter-spacing:.08em}
+.music-dock{position:fixed;z-index:36;bottom:16px;left:16px;width:210px;height:118px;border:1px solid #d8b77d66;background:#09070b;box-shadow:0 10px 35px #0009;opacity:0;pointer-events:none;transform:translateY(15px);transition:opacity .4s,transform .4s}
+.music-dock:not(:empty){opacity:1;pointer-events:auto;transform:none}
+.music-dock iframe{display:block;width:100%;height:100%;border:0}
+@media(max-width:600px){.music-dock{left:10px;bottom:10px;width:174px;height:98px}.welcome-card{padding:38px 18px}.welcome-play{font-size:12px;padding:14px 18px}}
