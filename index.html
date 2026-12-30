@@ -2,53 +2,88 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#08070a"><meta name="description" content="A New Year letter for Duaina, made by Haider.">
-<title>ONLY US — 2027</title>
+<meta name="theme-color" content="#080609"><meta name="description" content="A cinematic New Year story, made by Haider for Duaina.">
+<title>FOR DUAINA — A LOVE STORY · 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<canvas id="universe" aria-hidden="true"></canvas><div class="grain"></div><div class="vignette"></div>
-<div class="topline"><span>H <i>×</i> D</span><span>AN INFINITE LITTLE UNIVERSE</span><span>MMXXVII</span></div>
+<div class="film-grain"></div><div class="progress"><i id="progressBar"></i></div>
+<header class="hud"><a class="monogram" href="#home">H<span>✦</span>D</a><div class="hud-center">A STORY WRITTEN IN THE STARS</div><button id="soundToggle" class="sound-toggle" aria-label="تشغيل الموسيقى"><span class="sound-icon">♫</span><span id="soundLabel">SOUND OFF</span></button></header>
 <main>
-<section class="opening" id="opening">
-<div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
-<div class="eyebrow"><span class="live-dot"></span> A LETTER FROM HAIDER · 01.01.2027</div>
-<div class="year">20<span>27</span></div>
-<div class="opening-rule"></div>
-<h1>مو كل البدايات<br><em>تشبه بعضها...</em></h1>
-<p>بس أكو بداية، أتمنى ما إلها نهاية.</p>
-<button class="enter" id="enter"><span>افتحي عالمج الصغير</span><b>✦</b></button>
-<div class="hint">A LITTLE SURPRISE, MADE ONLY FOR YOU</div>
-<div class="scroll-mark">SCROLL TO FEEL THE MOMENT <span>↓</span></div>
-</section>
-<section class="memory hidden" id="memory">
-<div class="chapter"><span>01 / OUR UNIVERSE</span><span>JUST THE TWO OF US</span></div>
-<div class="memory-title"><span class="micro">ONE FRAME. A THOUSAND FEELINGS.</span><h2>أحلى لحظة؟<br><em>من نكون سوه.</em></h2></div>
-<div class="photo-stage" id="photoStage">
-<div class="photo-aura"></div><div class="photo-orbit"></div>
-<div class="photo-card" id="photoCard"><div class="photo-shine"></div><img src="assets/together.jpeg" alt="حيدر ودوينا سوه"><div class="photo-label"><span>H & D</span><span>OUR FAVORITE FRAME · 2027</span></div></div>
-<div class="float-star star-one">✧</div><div class="float-star star-two">✦</div><div class="float-star star-three">✧</div>
+<section class="scene hero" id="home">
+<div class="hero-glow"></div><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+<div class="hero-copy">
+<div class="overline reveal">A NEW YEAR · A NEW CHAPTER · JUST US</div>
+<div class="hero-year reveal">20<span>27</span></div>
+<div class="hairline reveal"></div>
+<h1 class="reveal">مو كل الحكايات<br><em>تنكتب بالكلام.</em></h1>
+<p class="hero-sub reveal">بعضها ينحس... وبعضها إنتِ.</p>
+<div class="scroll-cue reveal"><span>اسحبي لتبدي الحكاية</span><i></i></div>
 </div>
-<div class="memory-caption">مو مجرد صورة... هاي قطعة من عمري أحب أرجعلها.</div>
-<button class="continue" id="continue">كمّلي <span>↓</span></button>
+<div class="hero-side">01 — 01 — 2027 <b>✦</b> H & D</div>
 </section>
-<section class="letter hidden" id="letter">
-<div class="letter-top"><span>A NOTE FOR YOU</span><span>01 — 01 — 2027</span></div>
-<div class="letter-symbol">✦</div>
-<div class="letter-content">
-<div class="to">إلى دوينا...</div>
-<h2>كل عام وإنتِ<br><em>أجمل أقداري.</em></h2>
-<p>سنة جديدة تبدي، وأني كل اللي أتمناه تبقين وياي بكل تفاصيلها. بضحكتج اللي تغيّر يومي، بحچيچ، بدلالج، وحتى بمشاغباتج اللي ما تخلص.</p>
-<p>ما أعرف شنو مخبّيلنه باچر، بس أعرف شغلة وحدة: وجودج بحياتي يخلي الأيام العادية تصير ذكريات حلوة. أتمنى هالسنة تضحكلج، وتحقق كل اللي بقلبج، وأبقى يمج بكل خطوة.</p>
-<p class="promise">وإذا عندي أمنية وحدة للسنة الجديدة...<br><em>فهي سنين أكثر، وإيدج بإيدي.</em></p>
-<div class="sign">من حيدر، إلج إنتِ وبس <span>♥</span></div>
+
+<section class="scene garden" id="garden">
+<div class="garden-image parallax" data-speed=".16"></div><div class="garden-shade"></div>
+<div class="garden-content">
+<div class="chapter reveal">CHAPTER 01 <span>·</span> THE LITTLE THINGS</div>
+<div class="garden-kicker reveal">إلى البنية اللي صارت دنيتي...</div>
+<h2 class="reveal">لو كل وردة<br>تحچي عنج،<br><em>ما تكفي البساتين.</em></h2>
+<p class="reveal">أكو ناس يمرّون بحياتنه مرور، وأكو ناس يخلّون لكل يوم معنى. إنتِ من النوع الثاني.</p>
+<div class="garden-foot reveal"><span>GROWING IN EVERY SEASON</span><b>✳</b></div>
 </div>
-<div class="end-mark">THE BEST IS STILL UNWRITTEN</div>
-<button class="again" id="again">ارجعي لبداية حكايتنه ↻</button>
+<div class="vertical-note">SOMEWHERE BETWEEN A DREAM & REALITY</div>
+</section>
+
+<section class="scene together" id="together">
+<div class="together-top chapter reveal">CHAPTER 02 <span>·</span> OUR FAVORITE MOMENT</div>
+<div class="together-layout">
+<div class="together-copy">
+<div class="tiny-label reveal">A MOMENT I WOULD KEEP FOREVER</div>
+<h2 class="reveal">من بين كل<br>الوجوه،<br><em>أختارج إنتِ.</em></h2>
+<p class="reveal">مو لأن الصورة حلوة وبس... لأن اللي بيها أغلى من كل الصور. وكل ما أشوفها أتذكر شكد أحب هاللحظة، وأتمنى تتكرر بألف شكل.</p>
+<div class="handwritten reveal">you & me, always.</div>
+</div>
+<div class="portrait-wrap reveal" id="portraitWrap">
+<div class="portrait-halo"></div><div class="portrait-frame"><img src="assets/together.jpeg" alt="حيدر ودوينا"><div class="portrait-stamp">H <span>♥</span> D<br><small>EST. IN A BEAUTIFUL MOMENT</small></div></div>
+<div class="photo-index">FRAME Nº 001 <span>—</span> FOREVER</div>
+</div>
+</div>
+<div class="together-bottom"><span>NOT A PERFECT WORLD.</span><b>JUST MY FAVORITE PERSON IN IT.</b></div>
+</section>
+
+<section class="scene midnight" id="midnight">
+<canvas id="fireworks" aria-hidden="true"></canvas><div class="midnight-glow"></div>
+<div class="midnight-content">
+<div class="chapter reveal">CHAPTER 03 <span>·</span> THE NEXT 365 DAYS</div>
+<div class="countdown" id="countdown" aria-label="ثلاثة، اثنان، واحد"><span>3</span><span>2</span><span>1</span></div>
+<div class="midnight-overline reveal">A BRAND NEW CHAPTER BEGINS</div>
+<h2 class="midnight-year reveal">HAPPY NEW YEAR<br><em>2027</em></h2>
+<p class="midnight-ar reveal">سنة جديدة... وأمنيتي القديمة: إنتِ تبقين.</p>
+<div class="spark-line reveal">✦　✧　✦</div>
+</div>
+<div class="midnight-bottom"><span>THE FUTURE LOOKS BETTER WITH YOU</span><span>2027 / ∞</span></div>
+</section>
+
+<section class="scene letter-scene" id="letter">
+<div class="letter-backdrop"></div>
+<div class="letter-shell">
+<div class="letter-meta reveal"><span>THE LAST SCENE</span><span>01.01.2027</span></div>
+<div class="letter-star reveal">✦</div>
+<div class="letter-body">
+<div class="letter-to reveal">حبيبتي دوينا،</div>
+<h2 class="reveal">إذا للسنة<br>أمنية،<br><em>فإنتِ أمنيتي.</em></h2>
+<p class="reveal">كل عام وإنتِ بخير يا أحلى شي صار بحياتي. أتمنى هالسنة تكون أحنّ عليج من كل السنين، وتفتح بوجهج أبواب الفرح، وتحقق كل أمنية مخبيتها بقلبج.</p>
+<p class="reveal">أريد أعيش وياج تفاصيل هواية، ضحكات عفوية، طلعات ما مخططين إلها، سوالف تطول للصبح، وذكريات من نكبر نرجعلها ونبتسم. وإذا الأيام صارت صعبة، أتمنى أكون الشخص اللي يهوّنها عليج، مثل ما وجودج يهوّن عليّ هواية أشياء.</p>
+<p class="letter-promise reveal">ما أوعدج بسنة مثالية...<br><em>أوعدج إني أختارج بكل يوم.</em></p>
+<div class="signature reveal">من حيدر، إلج إنتِ وبس <span>♥</span></div>
+</div>
+<div class="letter-footer reveal"><span>MADE FOR ONE PERSON ONLY</span><span>H × D · 2027</span></div>
+</div>
+<div class="end-credit">THE END? <b>NO. JUST THE BEGINNING.</b></div>
 </section>
 </main>
-<div class="sound-note">MADE WITH LOVE <span>✦</span> NO TEMPLATE, JUST US</div>
 <script src="script.js"></script>
 </body></html>
