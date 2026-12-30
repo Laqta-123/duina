@@ -31,7 +31,6 @@ welcomePlay.addEventListener('click',()=>{
   document.body.classList.remove('locked');
   welcomeGate.classList.add('leaving');
   setTimeout(()=>welcomeGate.remove(),950);
-  $('#soundLabel').textContent='FAIRUZ PLAYING';
-  $('#soundToggle').setAttribute('aria-label','مشغل أغنية فيروز');
+  $('#soundToggle').style.display='none';
 });
 const portrait=$('#portraitWrap');if(matchMedia('(pointer:fine)').matches&&!reduce){portrait.addEventListener('pointermove',e=>{const r=portrait.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;portrait.querySelector('.portrait-frame').style.transform='rotateY('+(x*7)+'deg) rotateX('+(-y*6)+'deg) rotate(1deg)'});portrait.addEventListener('pointerleave',()=>portrait.querySelector('.portrait-frame').style.transform='rotate(2deg)')}
