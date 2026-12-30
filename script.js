@@ -1,4 +1,5 @@
 const $=s=>document.querySelector(s);
+document.body.classList.add('locked');
 const progress=$('#progressBar');
 function onScroll(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.height=(max>0?scrollY/max*100:0)+'%';document.querySelectorAll('.parallax').forEach(el=>{const r=el.parentElement.getBoundingClientRect();el.style.transform='translate3d(0,'+((r.top-innerHeight/2)*-.16)+'px,0) scale(1.12)'})}
 addEventListener('scroll',onScroll,{passive:true});onScroll();
@@ -14,11 +15,23 @@ function fitCanvas(){const d=Math.min(devicePixelRatio||1,2);canvas.width=canvas
 addEventListener('resize',fitCanvas);fitCanvas();
 function burst(x,y){const hue=32+Math.random()*22;for(let i=0;i<65;i++){const a=Math.random()*Math.PI*2,s=1.2+Math.random()*4.2;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:50+Math.random()*35,max:85,r:1+Math.random()*1.7,hue})}}
 function startFireworks(){if(fireworksOn||reduce)return;fireworksOn=true;let last=0;function draw(t){if(!fireworksOn)return;const w=canvas.clientWidth,h=canvas.clientHeight;ctx.fillStyle='rgba(8,6,9,.17)';ctx.fillRect(0,0,w,h);if(t-last>1000){burst(w*(.18+Math.random()*.64),h*(.15+Math.random()*.48));last=t}for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.vx*=.992;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle='hsl('+p.hue+' 72% 74%)';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();if(p.life<=0)particles.splice(i,1)}ctx.globalAlpha=1;fireworkFrame=requestAnimationFrame(draw)}fireworkFrame=requestAnimationFrame(draw)}
-// Original ambient melody synthesized locally. It needs a tap because iOS blocks autoplay.
-let audioCtx=null,master=null,musicTimer=null,musicStep=0,musicOn=false;
-const notes=[261.63,329.63,392,493.88,392,329.63,293.66,349.23,440,523.25,440,349.23];
-function playNote(freq,when,duration,volume=.035,type='sine'){const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type=type;osc.frequency.setValueAtTime(freq,when);gain.gain.setValueAtTime(.0001,when);gain.gain.exponentialRampToValueAtTime(volume,when+.12);gain.gain.exponentialRampToValueAtTime(.0001,when+duration);osc.connect(gain);gain.connect(master);osc.start(when);osc.stop(when+duration+.04)}
-function scheduleMusic(){if(!musicOn||!audioCtx)return;const now=audioCtx.currentTime;const f=notes[musicStep%notes.length];playNote(f,now,.95,.025,'sine');playNote(f/2,now,.95,.012,'triangle');if(musicStep%3===0)playNote(f*1.5,now+.16,.65,.008,'sine');musicStep++;musicTimer=setTimeout(scheduleMusic,850)}
-async function toggleMusic(){const button=$('#soundToggle');if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){$('#soundLabel').textContent='NO AUDIO';return}audioCtx=new AC();master=audioCtx.createGain();master.gain.value=.65;master.connect(audioCtx.destination)}if(audioCtx.state==='suspended')await audioCtx.resume();musicOn=!musicOn;if(musicOn){scheduleMusic();button.classList.add('playing');button.setAttribute('aria-label','إيقاف الموسيقى');$('#soundLabel').textContent='SOUND ON'}else{clearTimeout(musicTimer);master.gain.cancelScheduledValues(audioCtx.currentTime);master.gain.setTargetAtTime(.0001,audioCtx.currentTime,.12);setTimeout(()=>{if(!musicOn)master.gain.value=.65},450);button.classList.remove('playing');button.setAttribute('aria-label','تشغيل الموسيقى');$('#soundLabel').textContent='SOUND OFF'}}
-$('#soundToggle').addEventListener('click',toggleMusic);
+// Fairuz track is streamed from the hosted YouTube video; no audio file is copied into the repository.
+const welcomeGate=$('#welcomeGate'),welcomePlay=$('#welcomePlay'),musicDock=$('#musicDock');
+let songStarted=false;
+welcomePlay.addEventListener('click',()=>{
+  if(songStarted)return;
+  songStarted=true;
+  const frame=document.createElement('iframe');
+  frame.title='فيروز - خذني يا حبيبي';
+  frame.src='https://www.youtube-nocookie.com/embed/qhZKARiUGH0?autoplay=1&playsinline=1&controls=1&rel=0&modestbranding=1';
+  frame.allow='autoplay; encrypted-media; picture-in-picture; web-share';
+  frame.referrerPolicy='strict-origin-when-cross-origin';
+  frame.allowFullscreen=true;
+  musicDock.appendChild(frame);
+  document.body.classList.remove('locked');
+  welcomeGate.classList.add('leaving');
+  setTimeout(()=>welcomeGate.remove(),950);
+  $('#soundLabel').textContent='FAIRUZ PLAYING';
+  $('#soundToggle').setAttribute('aria-label','مشغل أغنية فيروز');
+});
 const portrait=$('#portraitWrap');if(matchMedia('(pointer:fine)').matches&&!reduce){portrait.addEventListener('pointermove',e=>{const r=portrait.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;portrait.querySelector('.portrait-frame').style.transform='rotateY('+(x*7)+'deg) rotateX('+(-y*6)+'deg) rotate(1deg)'});portrait.addEventListener('pointerleave',()=>portrait.querySelector('.portrait-frame').style.transform='rotate(2deg)')}
