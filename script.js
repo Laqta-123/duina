@@ -1,13 +1,24 @@
 const $=s=>document.querySelector(s);
-const opening=$('#opening'),memory=$('#memory'),letter=$('#letter');
-const universe=$('#universe'),u=universe.getContext('2d');
-let stars=[],raf=0;
-function resize(){const d=Math.min(devicePixelRatio||1,2);universe.width=innerWidth*d;universe.height=innerHeight*d;universe.style.width=innerWidth+'px';universe.style.height=innerHeight+'px';u.setTransform(d,0,0,d,0,0);stars=Array.from({length:Math.min(150,Math.floor(innerWidth/7))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.4+.25,a:Math.random()*.65+.15,s:Math.random()*.012+.003,p:Math.random()*6.28}));}
-function sky(){u.clearRect(0,0,innerWidth,innerHeight);for(const s of stars){s.p+=s.s;u.globalAlpha=s.a*(.65+.35*Math.sin(s.p));u.fillStyle='#f4dfbd';u.beginPath();u.arc(s.x,s.y,s.r,0,Math.PI*2);u.fill()}u.globalAlpha=1;raf=requestAnimationFrame(sky)}
-resize();sky();addEventListener('resize',resize);
-function show(from,to){from.classList.add('leaving');setTimeout(()=>{from.classList.add('hidden');from.classList.remove('leaving');to.classList.remove('hidden');to.classList.add('arriving');window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>to.classList.remove('arriving'),1100)},650)}
-$('#enter').addEventListener('click',()=>show(opening,memory));
-$('#continue').addEventListener('click',()=>show(memory,letter));
-$('#again').addEventListener('click',()=>{letter.classList.add('hidden');memory.classList.add('hidden');opening.classList.remove('hidden');opening.classList.add('arriving');window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>opening.classList.remove('arriving'),1000)});
-const card=$('#photoCard'),stage=$('#photoStage');
-if(matchMedia('(pointer:fine)').matches){stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`rotateX(${-y*9}deg) rotateY(${x*11}deg) translateY(-5px)`;card.style.setProperty('--mx',((x+.5)*100)+'%');card.style.setProperty('--my',((y+.5)*100)+'%')});stage.addEventListener('pointerleave',()=>{card.style.transform='rotateX(0) rotateY(0) translateY(0)'})}
+const progress=$('#progressBar');
+function onScroll(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.height=(max>0?scrollY/max*100:0)+'%';document.querySelectorAll('.parallax').forEach(el=>{const r=el.parentElement.getBoundingClientRect();el.style.transform='translate3d(0,'+((r.top-innerHeight/2)*-.16)+'px,0) scale(1.12)'})}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.16,rootMargin:'0px 0px -5% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const countdown=$('#countdown');
+let countdownStarted=false;
+const countObserver=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)&&!countdownStarted){countdownStarted=true;const nums=[...countdown.children];nums.forEach((n,i)=>setTimeout(()=>n.classList.add('show'),i*850));setTimeout(()=>startFireworks(),2500)}},{threshold:.45});
+countObserver.observe($('#midnight'));
+const canvas=$('#fireworks'),ctx=canvas.getContext('2d');let particles=[],fireworkFrame=0,fireworksOn=false;
+function fitCanvas(){const d=Math.min(devicePixelRatio||1,2);canvas.width=canvas.clientWidth*d;canvas.height=canvas.clientHeight*d;ctx.setTransform(d,0,0,d,0,0)}
+addEventListener('resize',fitCanvas);fitCanvas();
+function burst(x,y){const hue=32+Math.random()*22;for(let i=0;i<65;i++){const a=Math.random()*Math.PI*2,s=1.2+Math.random()*4.2;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:50+Math.random()*35,max:85,r:1+Math.random()*1.7,hue})}}
+function startFireworks(){if(fireworksOn||reduce)return;fireworksOn=true;let last=0;function draw(t){if(!fireworksOn)return;const w=canvas.clientWidth,h=canvas.clientHeight;ctx.fillStyle='rgba(8,6,9,.17)';ctx.fillRect(0,0,w,h);if(t-last>1000){burst(w*(.18+Math.random()*.64),h*(.15+Math.random()*.48));last=t}for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.vx*=.992;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle='hsl('+p.hue+' 72% 74%)';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();if(p.life<=0)particles.splice(i,1)}ctx.globalAlpha=1;fireworkFrame=requestAnimationFrame(draw)}fireworkFrame=requestAnimationFrame(draw)}
+// Original ambient melody synthesized locally. It needs a tap because iOS blocks autoplay.
+let audioCtx=null,master=null,musicTimer=null,musicStep=0,musicOn=false;
+const notes=[261.63,329.63,392,493.88,392,329.63,293.66,349.23,440,523.25,440,349.23];
+function playNote(freq,when,duration,volume=.035,type='sine'){const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type=type;osc.frequency.setValueAtTime(freq,when);gain.gain.setValueAtTime(.0001,when);gain.gain.exponentialRampToValueAtTime(volume,when+.12);gain.gain.exponentialRampToValueAtTime(.0001,when+duration);osc.connect(gain);gain.connect(master);osc.start(when);osc.stop(when+duration+.04)}
+function scheduleMusic(){if(!musicOn||!audioCtx)return;const now=audioCtx.currentTime;const f=notes[musicStep%notes.length];playNote(f,now,.95,.025,'sine');playNote(f/2,now,.95,.012,'triangle');if(musicStep%3===0)playNote(f*1.5,now+.16,.65,.008,'sine');musicStep++;musicTimer=setTimeout(scheduleMusic,850)}
+async function toggleMusic(){const button=$('#soundToggle');if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){$('#soundLabel').textContent='NO AUDIO';return}audioCtx=new AC();master=audioCtx.createGain();master.gain.value=.65;master.connect(audioCtx.destination)}if(audioCtx.state==='suspended')await audioCtx.resume();musicOn=!musicOn;if(musicOn){scheduleMusic();button.classList.add('playing');button.setAttribute('aria-label','إيقاف الموسيقى');$('#soundLabel').textContent='SOUND ON'}else{clearTimeout(musicTimer);master.gain.cancelScheduledValues(audioCtx.currentTime);master.gain.setTargetAtTime(.0001,audioCtx.currentTime,.12);setTimeout(()=>{if(!musicOn)master.gain.value=.65},450);button.classList.remove('playing');button.setAttribute('aria-label','تشغيل الموسيقى');$('#soundLabel').textContent='SOUND OFF'}}
+$('#soundToggle').addEventListener('click',toggleMusic);
+const portrait=$('#portraitWrap');if(matchMedia('(pointer:fine)').matches&&!reduce){portrait.addEventListener('pointermove',e=>{const r=portrait.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;portrait.querySelector('.portrait-frame').style.transform='rotateY('+(x*7)+'deg) rotateX('+(-y*6)+'deg) rotate(1deg)'});portrait.addEventListener('pointerleave',()=>portrait.querySelector('.portrait-frame').style.transform='rotate(2deg)')}
