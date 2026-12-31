@@ -104,3 +104,40 @@ document.querySelectorAll('#filmReel .film-track').forEach(track=>{
  });
  track.dataset.loopReady='true';
 });
+
+
+/* Touch to reveal: each memory clears on tap and stays revealed. */
+document.querySelectorAll('.reveal-memory').forEach(card=>{
+ card.addEventListener('click',()=>{
+  const opened=card.classList.toggle('is-revealed');
+  card.setAttribute('aria-pressed',String(opened));
+  const hint=card.querySelector('.reveal-copy i');
+  if(hint)hint.textContent=opened?'هاي الذكرى صارت واضحة ♥':'المسي حتى تنكشف الذكرى';
+ });
+});
+
+/* 3D PHOTO WALL MOTION: device tilt on iPhone, pointer fallback everywhere. */
+const wallWrap=$('#photoWall'),wallInner=$('#photoWallInner'),motionButton=$('#motionEnable'),motionStatus=$('#motionStatus');
+if(wallWrap&&wallInner){
+ let wallX=0,wallY=0,wallListening=false;
+ const setWall=(x,y)=>{wallX=Math.max(-11,Math.min(11,x));wallY=Math.max(-13,Math.min(13,y));wallWrap.style.setProperty('--wall-x',(-wallX*.55)+'deg');wallWrap.style.setProperty('--wall-y',(wallY*.7)+'deg')};
+ const handleOrientation=e=>{if(e.gamma==null||e.beta==null)return;setWall((e.beta-35)*.22,e.gamma*.42)};
+ const enableMotion=async()=>{
+  try{
+   if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){
+    const permission=await DeviceOrientationEvent.requestPermission();
+    if(permission!=='granted'){if(motionStatus)motionStatus.textContent='تگدرين تحركين الصور بإصبعج همين.';return}
+   }
+   if(typeof DeviceOrientationEvent!=='undefined'){
+    addEventListener('deviceorientation',handleOrientation,{passive:true});wallListening=true;
+    if(motionStatus)motionStatus.textContent='حركة الصور صارت مرتبطة بميلان الآيفون ✦';
+   }else if(motionStatus)motionStatus.textContent='هذا الجهاز ما يدعم مستشعر الميلان، استخدمي اللمس.';
+  }catch(error){if(motionStatus)motionStatus.textContent='ما حصلنا إذن الحركة، بس اللمس يشتغل.'}
+ };
+ motionButton?.addEventListener('click',enableMotion,{once:true});
+ wallWrap.addEventListener('pointermove',e=>{
+  if(e.pointerType==='touch'&&wallListening)return;
+  const r=wallWrap.getBoundingClientRect();setWall(((e.clientY-r.top)/r.height-.5)*-18,((e.clientX-r.left)/r.width-.5)*22);
+ },{passive:true});
+ wallWrap.addEventListener('pointerleave',()=>{if(!wallListening)setWall(0,0)});
+}
