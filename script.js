@@ -65,3 +65,27 @@ if(letterShell&&letterSeal){
   if(opened){letterShell.querySelectorAll('.letter-body .reveal').forEach((el,i)=>setTimeout(()=>el.classList.add('visible'),i*110));}
  });
 }
+
+
+/* Constellation: stars gather into a shared H + D monogram. */
+const starCanvas=$('#constellationCanvas'),starSection=$('#constellation');
+if(starCanvas&&starSection&&!reduce){
+ const sc=starCanvas.getContext('2d');let sw=0,sh=0,stars=[],starActive=false,starRAF=0;
+ function resizeStars(){const d=Math.min(devicePixelRatio||1,1.6),r=starSection.getBoundingClientRect();sw=r.width;sh=r.height;starCanvas.width=sw*d;starCanvas.height=sh*d;sc.setTransform(d,0,0,d,0,0);stars=Array.from({length:115},()=>({x:Math.random()*sw,y:Math.random()*sh,r:.5+Math.random()*1.5,a:.2+Math.random()*.7,phase:Math.random()*6.28,speed:.008+Math.random()*.018}));}
+ function drawStars(){sc.clearRect(0,0,sw,sh);const t=performance.now()*.001;stars.forEach((s,i)=>{const pulse=.55+.45*Math.sin(t*s.speed*65+s.phase);sc.globalAlpha=s.a*pulse;sc.fillStyle=i%7===0?'#f2d49a':'#d9d4ca';sc.shadowBlur=i%7===0?12:4;sc.shadowColor='#d8b77d';sc.beginPath();sc.arc(s.x,s.y,s.r,0,Math.PI*2);sc.fill()});sc.globalAlpha=1;sc.shadowBlur=0;
+  if(starActive){const cx=sw/2,cy=sh*.53,scale=Math.min(sw*.28,190);sc.save();sc.translate(cx,cy);sc.strokeStyle='rgba(222,190,132,.72)';sc.lineWidth=1.25;sc.shadowBlur=13;sc.shadowColor='#d8b77d';sc.beginPath();sc.moveTo(-scale*.78,-scale*.72);sc.lineTo(-scale*.78,scale*.72);sc.lineTo(-scale*.05,scale*.72);sc.moveTo(-scale*.78,0);sc.lineTo(-scale*.05,0);sc.moveTo(scale*.22,-scale*.72);sc.lineTo(scale*.22,scale*.72);sc.lineTo(scale*.82,scale*.72);sc.lineTo(scale*.82,-scale*.72);sc.lineTo(scale*.22,-scale*.72);sc.stroke();sc.restore();}
+  starRAF=requestAnimationFrame(drawStars)}
+ const starObserver=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){starActive=true;if(!starRAF)drawStars()}else starActive=false},{threshold:.2});starObserver.observe(starSection);addEventListener('resize',resizeStars);resizeStars();
+}
+
+/* Rose storm: scroll speed releases a restrained shower of rose petals. */
+const roseCanvas=document.createElement('canvas');roseCanvas.id='roseStorm';roseCanvas.setAttribute('aria-hidden','true');document.body.appendChild(roseCanvas);
+if(!reduce){const rc=roseCanvas.getContext('2d');let rw=innerWidth,rh=innerHeight,petals=[],lastY=scrollY,lastT=performance.now(),roseRAF=0;
+ function sizeRoses(){rw=innerWidth;rh=innerHeight;const d=Math.min(devicePixelRatio||1,1.5);roseCanvas.width=rw*d;roseCanvas.height=rh*d;rc.setTransform(d,0,0,d,0,0)}function releasePetals(speed){const amount=Math.min(9,Math.max(0,Math.floor(speed/5)));for(let i=0;i<amount;i++)petals.push({x:Math.random()*rw,y:-15-Math.random()*rh*.18,vx:(Math.random()-.5)*1.8,vy:1+Math.random()*2.2,rot:Math.random()*6.28,vr:(Math.random()-.5)*.08,size:5+Math.random()*7,life:220+Math.random()*100,shade:Math.random()});if(petals.length>90)petals.splice(0,petals.length-90);if(!roseRAF)roseRAF=requestAnimationFrame(drawRoses)}
+ function drawRoses(){roseRAF=0;rc.clearRect(0,0,rw,rh);for(let i=petals.length-1;i>=0;i--){const p=petals[i];p.x+=p.vx+Math.sin(p.rot)*.5;p.y+=p.vy;p.rot+=p.vr;p.life--;rc.save();rc.translate(p.x,p.y);rc.rotate(p.rot);rc.globalAlpha=Math.min(1,p.life/60)*.72;rc.fillStyle=p.shade>.5?'#b66a79':'#d5a0a0';rc.beginPath();rc.moveTo(0,-p.size);rc.bezierCurveTo(p.size*1.15,-p.size*.55,p.size*.8,p.size*.8,0,p.size);rc.bezierCurveTo(-p.size*.8,p.size*.8,-p.size*1.15,-p.size*.55,0,-p.size);rc.fill();rc.restore();if(p.life<=0||p.y>rh+30)petals.splice(i,1)}if(petals.length)roseRAF=requestAnimationFrame(drawRoses)}
+ addEventListener('scroll',()=>{const now=performance.now(),dy=Math.abs(scrollY-lastY),dt=Math.max(16,now-lastT),speed=dy/dt*16;lastY=scrollY;lastT=now;if(speed>2.2)releasePetals(speed)},{passive:true});addEventListener('resize',sizeRoses);sizeRoses();
+}
+
+/* The final cinematic blackout is deliberately user-triggered. */
+const finalButton=$('#finalButton'),finalScene=$('#finalScene');
+if(finalButton&&finalScene){finalButton.addEventListener('click',()=>{finalScene.classList.add('finale-on');finalButton.disabled=true;finalButton.setAttribute('aria-hidden','true');const blackout=$('#finalBlackout');if(blackout)blackout.setAttribute('aria-hidden','false');});}
