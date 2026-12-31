@@ -106,3 +106,39 @@ body.locked{overflow:hidden;height:100%;touch-action:none}
 .letter-footer{transition:opacity .6s}
 @media(max-width:760px){.memory-float{font-size:10px;padding:8px 10px}.memory-two{left:-8%}.memory-one{right:-5%}.letter-seal{margin:18px auto 25px}}
 @media(prefers-reduced-motion:reduce){.memory-float{animation:none}}
+
+
+/* Our constellation interlude */
+.constellation{min-height:100svh;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at 50% 55%,#261a2b,#0b0910 68%);isolation:isolate}
+#constellationCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.constellation-copy{position:relative;z-index:2;padding:120px 20px}
+.constellation-kicker{font:clamp(20px,3vw,28px) Amiri,serif;color:#d9c5a6;margin-top:55px}
+.constellation h2{font:clamp(45px,8vw,82px)/1.4 Cairo,sans-serif;font-weight:400;margin:12px 0}
+.constellation h2 em,.final-copy h2 em{font-family:Amiri,serif;font-style:normal;color:var(--gold)}
+.constellation-copy>p{font:20px Amiri,serif;color:#c8b8a3}
+.constellation-caption{font:8px Georgia,serif;letter-spacing:.2em;color:#a9977d;margin-top:55px}
+.constellation-caption span{color:var(--gold);padding:0 10px}
+
+/* Scroll-reactive rose petals */
+#roseStorm{position:fixed;inset:0;width:100%;height:100%;z-index:23;pointer-events:none}
+
+/* Closing cinematic */
+.final-scene{position:relative;min-height:100svh;overflow:hidden;isolation:isolate;display:grid;place-items:center;text-align:center;background:#080609}
+.final-image{position:absolute;inset:-4%;background-image:url('assets/together.jpeg');background-size:cover;background-position:center 42%;filter:brightness(.48) saturate(.72);transform:scale(1.04);transition:transform 8s ease,filter 3s ease}
+.final-vignette{position:absolute;inset:0;background:linear-gradient(180deg,#080609a8,#08060955 35%,#080609d9),radial-gradient(ellipse at center,transparent,#050407 85%)}
+.final-copy{position:relative;z-index:2;padding:120px 20px;transition:opacity 1.2s,transform 1.2s}
+.final-copy h2{font:clamp(38px,7vw,72px)/1.5 Cairo,sans-serif;font-weight:400;margin:32px 0 12px}
+.final-copy>p{font:23px Amiri,serif;color:#dfcdb2}
+.final-button{margin-top:45px;padding:15px 23px;border:1px solid #d8b77d88;background:#140f14b8;color:#e8d8c0;font:13px Cairo,sans-serif;cursor:pointer;backdrop-filter:blur(12px);transition:all .3s}
+.final-button span{color:var(--gold);padding-right:12px}
+.final-button:hover{background:#d8b77d;color:#171016;transform:translateY(-3px)}
+.final-blackout{position:absolute;z-index:5;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:45px;background:#050407;opacity:0;visibility:hidden;transition:opacity 2.2s ease,visibility 2.2s}
+.final-blackout-line{font:clamp(25px,5vw,48px)/1.9 Amiri,serif;color:#e9dece;text-align:center;padding:20px}
+.final-blackout-line em{font-style:normal;color:var(--gold)}
+.final-sign{font:19px Georgia,serif;letter-spacing:.2em;color:var(--gold);display:flex;flex-direction:column;gap:10px}
+.final-sign small{font-size:7px;color:#9e8c73;letter-spacing:.22em}
+.final-scene.finale-on .final-image{transform:scale(1.13);filter:brightness(.16) saturate(.45)}
+.final-scene.finale-on .final-copy{opacity:0;transform:scale(.96);pointer-events:none}
+.final-scene.finale-on .final-blackout{opacity:1;visibility:visible}
+@media(max-width:760px){.constellation-copy{padding:100px 18px}.final-copy h2{font-size:clamp(36px,10vw,56px)}}
+@media(prefers-reduced-motion:reduce){.final-image,.final-copy,.final-blackout{transition:none}}
