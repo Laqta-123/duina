@@ -142,3 +142,7 @@ body.locked{overflow:hidden;height:100%;touch-action:none}
 .final-scene.finale-on .final-blackout{opacity:1;visibility:visible}
 @media(max-width:760px){.constellation-copy{padding:100px 18px}.final-copy h2{font-size:clamp(36px,10vw,56px)}}
 @media(prefers-reduced-motion:reduce){.final-image,.final-copy,.final-blackout{transition:none}}
+
+/* Keep the rose effect in the outer margins, never across reading columns. */
+#roseStorm{z-index:22;opacity:.78;mask-image:linear-gradient(90deg,#000 0%,#000 8%,transparent 22%,transparent 78%,#000 92%,#000 100%);-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 8%,transparent 22%,transparent 78%,#000 92%,#000 100%)}
+@media(max-width:600px){#roseStorm{mask-image:linear-gradient(90deg,#000 0%,#000 12%,transparent 25%,transparent 75%,#000 88%,#000 100%);-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 12%,transparent 25%,transparent 75%,#000 88%,#000 100%)}}
