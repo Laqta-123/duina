@@ -92,16 +92,15 @@ const finalButton=$('#finalButton'),finalScene=$('#finalScene');
 if(finalButton&&finalScene){finalButton.addEventListener('click',()=>{finalScene.classList.add('finale-on');finalButton.disabled=true;finalButton.setAttribute('aria-hidden','true');const blackout=$('#finalBlackout');if(blackout)blackout.setAttribute('aria-hidden','false');});}
 
 
-/* Build a true two-set loop. Equal card margins make the -50% seam exact. */
-document.querySelectorAll('.film-lane .film-track').forEach((track,index)=>{
+/* Duplicate each row once for a seamless CSS marquee. */
+document.querySelectorAll('#filmReel .film-track').forEach(track=>{
  if(track.dataset.loopReady==='true')return;
- const originals=Array.from(track.children);
- originals.forEach(card=>{
+ const originalCards=Array.from(track.children);
+ originalCards.forEach(card=>{
   const clone=card.cloneNode(true);
   clone.setAttribute('aria-hidden','true');
-  clone.querySelectorAll('img').forEach(img=>{img.loading='eager';img.decoding='async'});
+  clone.querySelectorAll('img').forEach(img=>{img.loading='eager';img.decoding='async';});
   track.appendChild(clone);
  });
  track.dataset.loopReady='true';
- track.style.animationPlayState='running';
 });
