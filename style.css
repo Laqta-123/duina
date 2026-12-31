@@ -146,3 +146,30 @@ body.locked{overflow:hidden;height:100%;touch-action:none}
 /* Keep the rose effect in the outer margins, never across reading columns. */
 #roseStorm{z-index:22;opacity:.78;mask-image:linear-gradient(90deg,#000 0%,#000 8%,transparent 22%,transparent 78%,#000 92%,#000 100%);-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 8%,transparent 22%,transparent 78%,#000 92%,#000 100%)}
 @media(max-width:600px){#roseStorm{mask-image:linear-gradient(90deg,#000 0%,#000 12%,transparent 25%,transparent 75%,#000 88%,#000 100%);-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 12%,transparent 25%,transparent 75%,#000 88%,#000 100%)}}
+
+
+/* OUR FILM REEL — tactile horizontal archive with a unified cinematic grade. */
+.film-reel{min-height:100svh;padding:clamp(100px,12vh,150px) 0 34px;background:radial-gradient(ellipse at 50% 12%,#30202a 0%,#120d14 48%,#080609 100%);display:flex;flex-direction:column;justify-content:center}
+.film-reel-heading{width:min(1120px,86vw);margin:0 auto 42px;text-align:center}
+.film-reel-heading h2{font:clamp(37px,6.5vw,68px)/1.45 Cairo,sans-serif;font-weight:400;margin:24px 0 8px}
+.film-reel-heading h2 em{font:normal 1.08em Amiri,serif;color:var(--gold)}
+.film-reel-heading>p{font:20px Amiri,serif;color:#c6b6a1;margin:0}
+.film-reel-hint{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:28px;color:#a99579;font-size:10px;letter-spacing:.08em}
+.film-reel-hint b{font:18px Georgia,serif;color:var(--gold);animation:reelNudge 1.5s ease-in-out infinite}
+.film-rail{width:100%;overflow-x:auto;overflow-y:hidden;padding:14px max(7vw,24px) 30px;scroll-snap-type:x mandatory;scroll-padding-inline:7vw;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#92744d44 transparent;-webkit-overflow-scrolling:touch}
+.film-track{display:flex;align-items:center;gap:clamp(18px,3vw,38px);width:max-content;padding:0 1px}
+.film-frame{position:relative;flex:0 0 clamp(245px,29vw,365px);padding:12px 12px 15px;background:linear-gradient(145deg,#e5d5b9,#7c634a 28%,#c6a77b 60%,#594331);box-shadow:0 25px 65px #0009,0 0 0 1px #e7d4b055;scroll-snap-align:center;transform:rotate(var(--tilt,1deg));transition:transform .65s cubic-bezier(.2,.7,.2,1),box-shadow .65s}
+.film-frame:nth-child(even){--tilt:-1.5deg}.film-frame:nth-child(3n){--tilt:1.8deg}
+.film-frame.visible{transform:rotate(0deg) translateY(-4px)}
+.film-frame-top,.film-frame-bottom{display:flex;justify-content:space-between;color:#392b20;font:7px Georgia,serif;letter-spacing:.15em;padding:2px 2px 9px}
+.film-frame-bottom{padding:10px 2px 1px;justify-content:center;font-size:6px;letter-spacing:.2em}
+.film-photo{position:relative;overflow:hidden;background:#211820;aspect-ratio:4/5}
+.film-photo:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#251b1612,transparent 45%,#1a100d20),linear-gradient(120deg,#e8c99418,transparent 42%);box-shadow:inset 0 0 35px #120b0b33}
+.film-photo img{display:block;width:100%;height:100%;object-fit:cover;filter:sepia(.13) saturate(.82) contrast(1.09) brightness(.91) hue-rotate(-4deg);transition:filter .8s ease,transform 1.2s cubic-bezier(.2,.7,.2,1);transform:scale(1.025)}
+.film-frame:hover .film-photo img{filter:sepia(.08) saturate(.94) contrast(1.06) brightness(.98);transform:scale(1.075)}
+.film-frame-caption{display:flex;align-items:center;justify-content:space-between;padding:13px 3px 2px;color:#33251c;font:18px Amiri,serif}
+.film-frame-caption i{font:12px Georgia,serif;color:#8e5e43}
+.film-reel-footer{width:86vw;margin:20px auto 0;display:flex;justify-content:space-between;color:#897966;font:7px Georgia,serif;letter-spacing:.18em}
+@keyframes reelNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-7px)}}
+@media(max-width:760px){.film-reel{padding-top:110px}.film-reel-heading{margin-bottom:27px}.film-reel-heading h2{font-size:clamp(34px,9vw,48px)}.film-reel-heading>p{font-size:18px}.film-rail{padding-inline:9vw;scroll-padding-inline:9vw}.film-frame{flex-basis:min(76vw,310px)}.film-reel-footer{width:82vw;font-size:6px;letter-spacing:.1em;gap:12px}.film-frame.visible{transform:rotate(0) translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){.film-reel-hint b{animation:none}.film-photo img{transition:none}}
