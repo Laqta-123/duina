@@ -39,3 +39,29 @@ const welcomeGate=$('#welcomeGate'),welcomePlay=$('#welcomePlay');
 const song=new Audio('assets/duina-song.mp3');song.preload='auto';song.loop=false;let songStarted=false;
 welcomePlay.addEventListener('click',async()=>{if(songStarted)return;welcomePlay.disabled=true;welcomePlay.style.opacity='.65';try{await song.play();songStarted=true;document.body.classList.remove('locked');welcomeGate.classList.add('leaving');setTimeout(()=>welcomeGate.remove(),950);const soundToggle=$('#soundToggle');if(soundToggle)soundToggle.style.display='none'}catch(error){welcomePlay.disabled=false;welcomePlay.style.opacity='1';console.error('Audio playback failed:',error)}});
 if(portrait&&portraitFrame&&matchMedia('(pointer:fine)').matches&&!reduce){portrait.addEventListener('pointermove',e=>{const r=portrait.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;portraitFrame.style.transform='rotateY('+(x*8)+'deg) rotateX('+(-y*7)+'deg) rotate(1deg)'});portrait.addEventListener('pointerleave',()=>portraitFrame.style.transform='rotate(2deg)')}
+
+
+/* Gold particle trail: lightweight pointer interaction for touch and desktop. */
+const trailCanvas=$('#particleTrail');
+if(trailCanvas&&!reduce){
+ const trailCtx=trailCanvas.getContext('2d');
+ let trailParticles=[],trailW=0,trailH=0,lastTrailPoint=0,trailFrame=0;
+ function resizeTrail(){const d=Math.min(devicePixelRatio||1,1.5);trailW=innerWidth;trailH=innerHeight;trailCanvas.width=trailW*d;trailCanvas.height=trailH*d;trailCtx.setTransform(d,0,0,d,0,0)}
+ function addTrail(x,y){const now=performance.now();if(now-lastTrailPoint<24)return;lastTrailPoint=now;for(let i=0;i<3;i++){const a=Math.random()*Math.PI*2,sp=.35+Math.random()*1.4;trailParticles.push({x:x+(Math.random()-.5)*8,y:y+(Math.random()-.5)*8,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-.35,life:28+Math.random()*22,max:50,size:.8+Math.random()*1.8})}if(trailParticles.length>180)trailParticles.splice(0,trailParticles.length-180);if(!trailFrame)trailFrame=requestAnimationFrame(drawTrail)}
+ function drawTrail(){trailFrame=0;trailCtx.clearRect(0,0,trailW,trailH);for(let i=trailParticles.length-1;i>=0;i--){const p=trailParticles[i];p.x+=p.vx;p.y+=p.vy;p.vy-=.006;p.life--;trailCtx.globalAlpha=Math.max(0,p.life/p.max)*.8;trailCtx.fillStyle='#e7c88f';trailCtx.shadowBlur=9;trailCtx.shadowColor='#d8b77d';trailCtx.beginPath();trailCtx.arc(p.x,p.y,p.size,0,Math.PI*2);trailCtx.fill();if(p.life<=0)trailParticles.splice(i,1)}trailCtx.globalAlpha=1;trailCtx.shadowBlur=0;if(trailParticles.length)trailFrame=requestAnimationFrame(drawTrail)}
+ addEventListener('resize',resizeTrail,{passive:true});resizeTrail();
+ addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.pointerType==='pen'||e.pointerType==='touch')addTrail(e.clientX,e.clientY)},{passive:true});
+ addEventListener('pointerdown',e=>addTrail(e.clientX,e.clientY),{passive:true});
+}
+
+/* The final letter stays sealed until Dodo opens it. */
+const letterShell=$('.letter-shell'),letterSeal=$('#letterSeal');
+if(letterShell&&letterSeal){
+ letterSeal.addEventListener('click',()=>{
+  const opened=letterShell.classList.toggle('opened');
+  letterSeal.setAttribute('aria-expanded',String(opened));
+  letterSeal.querySelector('.seal-label').textContent=opened?'رسالتج انفتحت':'افتحي رسالتج';
+  letterSeal.querySelector('.seal-hint').textContent=opened?'A LETTER, JUST FOR YOU':'TAP TO OPEN';
+  if(opened){letterShell.querySelectorAll('.letter-body .reveal').forEach((el,i)=>setTimeout(()=>el.classList.add('visible'),i*110));}
+ });
+}
