@@ -19,7 +19,7 @@
     <div class="welcome-note">صوت فيروز، وحكاية صغيرة إلج وحدج</div>
   </div>
 </div>
-<div class="film-grain"></div><div class="progress"><i id="progressBar"></i></div>
+<canvas id="particleTrail" aria-hidden="true"></canvas><div class="film-grain"></div><div class="progress"><i id="progressBar"></i></div>
 <header class="hud"><a class="monogram" href="#home">H<span>✦</span>D</a><div class="hud-center">A STORY WRITTEN IN THE STARS</div><button id="soundToggle" class="sound-toggle" aria-label="تشغيل الموسيقى"><span class="sound-icon">♫</span><span id="soundLabel">SOUND OFF</span></button></header>
 <main>
 <section class="scene hero" id="home">
@@ -57,7 +57,7 @@
 <div class="handwritten reveal">you & me, always.</div>
 </div>
 <div class="portrait-wrap reveal" id="portraitWrap">
-<div class="portrait-halo"></div><div class="portrait-frame"><img src="assets/together.jpeg" alt="حيدر ودودو"><div class="portrait-stamp">H <span>♥</span> D<br><small>EST. IN A BEAUTIFUL MOMENT</small></div></div>
+<div class="portrait-halo"></div><div class="memory-float memory-one">ضحكتج اللي أحبها</div><div class="memory-float memory-two">A MOMENT, FOREVER</div><div class="memory-float memory-three">إنتِ أجمل صدفة</div><div class="portrait-frame"><img src="assets/together.jpeg" alt="حيدر ودودو"><div class="portrait-stamp">H <span>♥</span> D<br><small>EST. IN A BEAUTIFUL MOMENT</small></div></div>
 <div class="photo-index">FRAME Nº 001 <span>—</span> FOREVER</div>
 </div>
 </div>
@@ -82,7 +82,8 @@
 <div class="letter-shell">
 <div class="letter-meta reveal"><span>THE LAST SCENE</span><span>01.01.2027</span></div>
 <div class="letter-star reveal">✦</div>
-<div class="letter-body">
+<button class="letter-seal" id="letterSeal" type="button" aria-expanded="false" aria-controls="letterBody"><span class="seal-mark">H ♥ D</span><span class="seal-label">افتحي رسالتج</span><span class="seal-hint">TAP TO OPEN</span></button>
+<div class="letter-body" id="letterBody">
 <div class="letter-to reveal">حبيبتي دودو،</div>
 <h2 class="reveal">إذا للسنة<br>أمنية،<br><em>فإنتِ أمنيتي.</em></h2>
 <p class="reveal">كل عام وإنتِ بخير يا أحلى شي صار بحياتي. أتمنى هالسنة تكون أحنّ عليج من كل السنين، وتفتح بوجهج أبواب الفرح، وتحقق كل أمنية مخبيتها بقلبج.</p>
