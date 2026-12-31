@@ -116,28 +116,90 @@ document.querySelectorAll('.reveal-memory').forEach(card=>{
  });
 });
 
-/* 3D PHOTO WALL MOTION: device tilt on iPhone, pointer fallback everywhere. */
+
+/* FLOATING MEMORY CARDS + RESPONSIVE DEVICE TILT + ROSE/GOLD TRAILS. */
 const wallWrap=$('#photoWall'),wallInner=$('#photoWallInner'),motionButton=$('#motionEnable'),motionStatus=$('#motionStatus');
-if(wallWrap&&wallInner){
- let wallX=0,wallY=0,wallListening=false;
- const setWall=(x,y)=>{wallX=Math.max(-11,Math.min(11,x));wallY=Math.max(-13,Math.min(13,y));wallWrap.style.setProperty('--wall-x',(-wallX*.55)+'deg');wallWrap.style.setProperty('--wall-y',(wallY*.7)+'deg')};
- const handleOrientation=e=>{if(e.gamma==null||e.beta==null)return;setWall((e.beta-35)*.22,e.gamma*.42)};
- const enableMotion=async()=>{
-  try{
-   if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){
-    const permission=await DeviceOrientationEvent.requestPermission();
-    if(permission!=='granted'){if(motionStatus)motionStatus.textContent='تگدرين تحركين الصور بإصبعج همين.';return}
-   }
-   if(typeof DeviceOrientationEvent!=='undefined'){
-    addEventListener('deviceorientation',handleOrientation,{passive:true});wallListening=true;
-    if(motionStatus)motionStatus.textContent='حركة الصور صارت مرتبطة بميلان الآيفون ✦';
-   }else if(motionStatus)motionStatus.textContent='هذا الجهاز ما يدعم مستشعر الميلان، استخدمي اللمس.';
-  }catch(error){if(motionStatus)motionStatus.textContent='ما حصلنا إذن الحركة، بس اللمس يشتغل.'}
- };
- motionButton?.addEventListener('click',enableMotion,{once:true});
+const revealGrid=document.querySelector('.reveal-grid');
+const revealCards=[...document.querySelectorAll('.reveal-memory')];
+let deviceX=0,deviceY=0,targetX=0,targetY=0,wallListening=false,motionRAF=0;
+const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+function applyMotion(){
+ deviceX+=(targetX-deviceX)*.095;
+ deviceY+=(targetY-deviceY)*.095;
+ revealCards.forEach((card,i)=>{
+  const depth=[1,1.22,.88][i]||1;
+  card.style.setProperty('--device-x',(deviceY*depth*1.35).toFixed(2)+'px');
+  card.style.setProperty('--device-y',(deviceX*depth*1.1).toFixed(2)+'px');
+  card.style.setProperty('--device-rotate',(deviceY*depth*.42).toFixed(2)+'deg');
+ });
+ if(wallWrap){
+  wallWrap.style.setProperty('--wall-x',(-deviceX*.62)+'deg');
+  wallWrap.style.setProperty('--wall-y',(deviceY*.78)+'deg');
+ }
+ motionRAF=requestAnimationFrame(applyMotion);
+}
+if(revealCards.length||wallWrap)applyMotion();
+function handleOrientation(e){
+ if(e.gamma==null||e.beta==null)return;
+ /* Larger response, with neutral position calibrated for a phone held naturally. */
+ targetY=clamp(e.gamma*1.05,-24,24);
+ targetX=clamp((e.beta-35)*.9,-20,20);
+}
+async function enableMotion(){
+ try{
+  if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){
+   const permission=await DeviceOrientationEvent.requestPermission();
+   if(permission!=='granted'){if(motionStatus)motionStatus.textContent='ما حصلنا إذن الحركة، بس الصور تبقى تطير وحدها.';return}
+  }
+  if(typeof DeviceOrientationEvent!=='undefined'){
+   addEventListener('deviceorientation',handleOrientation,{passive:true});wallListening=true;
+   if(motionStatus)motionStatus.textContent='هسه الذكريات تطير ويا ميلان الآيفون ✦';
+   if(motionButton){motionButton.textContent='حركة الآيفون مفعّلة ✓';motionButton.disabled=true}
+  }else if(motionStatus)motionStatus.textContent='هذا الجهاز ما يدعم مستشعر الميلان، الحركة التلقائية واللمس شغّالين.';
+ }catch(error){if(motionStatus)motionStatus.textContent='ما حصلنا إذن الحركة، بس الحركة التلقائية واللمس شغّالين.'}
+}
+motionButton?.addEventListener('click',enableMotion,{once:true});
+if(wallWrap){
  wallWrap.addEventListener('pointermove',e=>{
   if(e.pointerType==='touch'&&wallListening)return;
-  const r=wallWrap.getBoundingClientRect();setWall(((e.clientY-r.top)/r.height-.5)*-18,((e.clientX-r.left)/r.width-.5)*22);
+  const r=wallWrap.getBoundingClientRect();
+  targetX=clamp(((e.clientY-r.top)/r.height-.5)*-32,-20,20);
+  targetY=clamp(((e.clientX-r.left)/r.width-.5)*38,-24,24);
  },{passive:true});
- wallWrap.addEventListener('pointerleave',()=>{if(!wallListening)setWall(0,0)});
+ wallWrap.addEventListener('pointerleave',()=>{if(!wallListening){targetX=0;targetY=0}});
+}
+
+/* A soft stream of tiny rose petals and champagne sparks follows the floating cards. */
+if(revealGrid&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const trail=document.createElement('canvas');trail.className='memory-petal-trail';trail.setAttribute('aria-hidden','true');revealGrid.appendChild(trail);
+ const tctx=trail.getContext('2d');let tw=0,th=0,petals=[],lastEmit=0,trailRAF=0;
+ function fitMemoryTrail(){const r=revealGrid.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);tw=r.width;th=r.height;trail.width=tw*d;trail.height=th*d;tctx.setTransform(d,0,0,d,0,0)}
+ function emitMemoryPetals(){
+  const now=performance.now();
+  if(now-lastEmit>85){
+   lastEmit=now;
+   revealCards.forEach((card,i)=>{
+    const r=card.getBoundingClientRect(),g=revealGrid.getBoundingClientRect();
+    const x=r.left-g.left+r.width*(.2+Math.random()*.6);
+    const y=r.top-g.top+r.height*(.15+Math.random()*.7);
+    petals.push({x,y,vx:(Math.random()-.5)*1.1-deviceY*.025,vy:.35+Math.random()*.8,rot:Math.random()*6.28,vr:(Math.random()-.5)*.045,size:2.2+Math.random()*3.5,life:55+Math.random()*50,max:105,rose:Math.random()>.52});
+   });
+   if(petals.length>130)petals.splice(0,petals.length-130);
+  }
+ }
+ function drawMemoryTrail(){
+  trailRAF=0;tctx.clearRect(0,0,tw,th);emitMemoryPetals();
+  for(let i=petals.length-1;i>=0;i--){
+   const p=petals[i];p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;p.life--;
+   tctx.save();tctx.translate(p.x,p.y);tctx.rotate(p.rot);tctx.globalAlpha=Math.max(0,p.life/p.max)*.65;
+   if(p.rose){
+    tctx.fillStyle='#c9828d';tctx.beginPath();tctx.moveTo(0,-p.size);tctx.bezierCurveTo(p.size*1.2,-p.size*.5,p.size*.8,p.size*.8,0,p.size);tctx.bezierCurveTo(-p.size*.8,p.size*.8,-p.size*1.2,-p.size*.5,0,-p.size);tctx.fill();
+   }else{
+    tctx.fillStyle='#f0d39b';tctx.shadowBlur=9;tctx.shadowColor='#d8b77d';tctx.beginPath();tctx.arc(0,0,p.size*.45,0,Math.PI*2);tctx.fill();
+   }
+   tctx.restore();if(p.life<=0||p.y>th+20)petals.splice(i,1);
+  }
+  trailRAF=requestAnimationFrame(drawMemoryTrail);
+ }
+ fitMemoryTrail();addEventListener('resize',fitMemoryTrail,{passive:true});drawMemoryTrail();
 }
