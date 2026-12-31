@@ -375,3 +375,31 @@ body.locked{overflow:hidden;height:100%;touch-action:none}
  .final-blackout-line{font-size:clamp(21px,6vw,31px);padding:10px}
 }
 @media(prefers-reduced-motion:reduce){.reveal-photo img,.reveal-copy em,.photo-wall,.final-light-portrait{transition:none}}
+
+
+/* FLOATING PHOTO MEMORIES: gentle independent flight and visible rose-dust trails. */
+.reveal-grid{position:relative;isolation:isolate;perspective:1100px}
+.memory-petal-trail{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:visible}
+.reveal-memory{position:relative;z-index:1;transform-style:preserve-3d;will-change:transform;animation:memory-hover 5.8s ease-in-out infinite;transform:translate3d(var(--device-x,0px),var(--device-y,0px),0) rotateY(var(--device-rotate,0deg))}
+.reveal-memory:nth-child(2){animation-delay:-2.1s;animation-duration:6.7s}
+.reveal-memory:nth-child(3){animation-delay:-3.7s;animation-duration:5.2s}
+.reveal-memory::after{content:"✦";position:absolute;top:-13px;right:12%;color:#e9ca91;font-size:15px;text-shadow:0 0 14px #e9ca91;opacity:.55;pointer-events:none;animation:memory-twinkle 2.8s ease-in-out infinite}
+.reveal-memory:nth-child(2)::after{content:"✧";right:auto;left:12%;animation-delay:.9s}
+.reveal-memory:nth-child(3)::after{content:"✦";top:auto;bottom:28%;right:auto;left:-8px;animation-delay:1.5s}
+@keyframes memory-hover{
+ 0%,100%{translate:0 0;rotate:-1deg}
+ 25%{translate:0 -13px;rotate:1.2deg}
+ 52%{translate:0 -4px;rotate:-.4deg}
+ 76%{translate:0 -17px;rotate:1deg}
+}
+@keyframes memory-twinkle{0%,100%{opacity:.18;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.35) rotate(35deg)}}
+@media(max-width:760px){
+ .reveal-grid{row-gap:18px;column-gap:12px}
+ .reveal-memory{animation-duration:5.2s}
+ .reveal-memory:nth-child(2){animation-duration:6.1s}
+ .reveal-memory:nth-child(3){animation-duration:4.8s}
+}
+@media(prefers-reduced-motion:reduce){
+ .reveal-memory,.reveal-memory::after{animation:none}
+ .memory-petal-trail{display:none}
+}
