@@ -90,3 +90,11 @@ if(!reduce){const rc=roseCanvas.getContext('2d');let rw=innerWidth,rh=innerHeigh
 /* The final cinematic blackout is deliberately user-triggered. */
 const finalButton=$('#finalButton'),finalScene=$('#finalScene');
 if(finalButton&&finalScene){finalButton.addEventListener('click',()=>{finalScene.classList.add('finale-on');finalButton.disabled=true;finalButton.setAttribute('aria-hidden','true');const blackout=$('#finalBlackout');if(blackout)blackout.setAttribute('aria-hidden','false');});}
+
+
+/* Build seamless duplicate loops for the two opposing diagonal reels. */
+document.querySelectorAll('.film-lane .film-track').forEach(track=>{
+ const originals=Array.from(track.children);
+ originals.forEach(card=>{const clone=card.cloneNode(true);clone.classList.remove('reveal','visible');clone.setAttribute('aria-hidden','true');clone.querySelectorAll('img').forEach(img=>img.loading='eager');track.appendChild(clone)});
+ track.querySelectorAll('.reveal').forEach(card=>card.classList.remove('reveal'));
+});
