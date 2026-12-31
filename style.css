@@ -83,3 +83,26 @@ body.locked{overflow:hidden;height:100%;touch-action:none}
 .welcome-play:hover{transform:translateY(-3px);box-shadow:0 14px 45px #d8b77d55}
 .welcome-play:focus-visible{outline:2px solid var(--cream);outline-offset:5px}
 @media(max-width:760px){.midnight-year{letter-spacing:.015em}.celebration-title .happy-word{white-space:nowrap;font-size:clamp(23px,7.4vw,42px)}.celebration-title .year-word{line-height:1.1}}
+
+
+/* Floating memory plaques */
+.portrait-wrap{isolation:isolate}
+.memory-float{position:absolute;z-index:4;padding:10px 13px;border:1px solid #d8b77d44;background:linear-gradient(135deg,#211820d9,#0c0a0dcc);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#e8d9c4;font:12px Amiri,serif;letter-spacing:.02em;box-shadow:0 12px 35px #0006,0 0 24px #d8b77d12;white-space:nowrap;pointer-events:none}
+.memory-one{top:12%;right:-8%;transform:translateZ(55px) rotate(5deg);animation:memoryFloat 6s ease-in-out infinite}
+.memory-two{bottom:25%;left:-13%;font:7px Georgia,serif;letter-spacing:.16em;transform:translateZ(70px) rotate(-6deg);animation:memoryFloat 7s ease-in-out -2s infinite}
+.memory-three{bottom:3%;right:-5%;transform:translateZ(45px) rotate(3deg);animation:memoryFloat 6.5s ease-in-out -3s infinite}
+@keyframes memoryFloat{0%,100%{translate:0 0}50%{translate:0 -13px}}
+#particleTrail{position:fixed;inset:0;width:100%;height:100%;z-index:24;pointer-events:none}
+.letter-seal{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;margin:24px auto 34px;padding:18px 22px;min-width:150px;border:1px solid #d8b77d88;border-radius:2px;background:radial-gradient(circle at 50% 30%,#4b3034,#21151c 72%);color:#f0dfc3;cursor:pointer;box-shadow:0 12px 35px #0007,0 0 35px #d8b77d18;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.letter-seal:hover{transform:translateY(-4px) rotate(-1deg);border-color:#e7c88f;box-shadow:0 18px 42px #0008,0 0 35px #d8b77d2b}
+.seal-mark{display:grid;place-items:center;width:48px;height:48px;border:1px solid #d8b77d99;border-radius:50%;font:11px Georgia,serif;color:var(--gold);box-shadow:inset 0 0 15px #d8b77d20}
+.seal-label{font:16px Amiri,serif;color:#f2e5d1}
+.seal-hint{font:7px Georgia,serif;letter-spacing:.2em;color:#b8a486}
+.letter-body{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1),max-height 1s ease;max-height:1800px}
+.letter-shell:not(.opened) .letter-body{opacity:0;transform:translateY(22px);max-height:0;overflow:hidden;pointer-events:none}
+.letter-shell.opened .letter-seal{transform:scale(.94);opacity:.55;margin-bottom:18px}
+.letter-shell.opened{box-shadow:0 35px 130px #0008,0 0 55px #d8b77d12}
+.letter-shell:not(.opened) .letter-footer{opacity:.35}
+.letter-footer{transition:opacity .6s}
+@media(max-width:760px){.memory-float{font-size:10px;padding:8px 10px}.memory-two{left:-8%}.memory-one{right:-5%}.letter-seal{margin:18px auto 25px}}
+@media(prefers-reduced-motion:reduce){.memory-float{animation:none}}
